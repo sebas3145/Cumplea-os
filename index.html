@@ -1,0 +1,866 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños ma</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tipografías cálidas y elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --rose-gold: #B76E79;
+            --wax-red: #9B1B30;
+            --gold: #D4AF37;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at top, #FFF6F4 0%, #FBEAE7 55%, #F5D5D8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4A3538;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* Animación constante de agitación suave (wiggle/shake) del sobre */
+        @keyframes envelopeWobble {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            15% { transform: rotate(-3.5deg) scale(1.015); }
+            30% { transform: rotate(3.5deg) scale(1.015); }
+            45% { transform: rotate(-2.5deg) scale(1.01); }
+            60% { transform: rotate(2.5deg) scale(1.01); }
+            75% { transform: rotate(-1.2deg); }
+            85% { transform: rotate(1.2deg); }
+        }
+
+        .envelope-shaking {
+            animation: envelopeWobble 2.2s ease-in-out infinite;
+            transform-origin: center center;
+        }
+
+        .envelope-shaking:hover {
+            animation-play-state: paused;
+            transform: scale(1.03);
+        }
+
+        /* Animación de caída del sello de lacre rojo */
+        @keyframes sealDrop {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            20% {
+                transform: translate(-45%, -35%) rotate(22deg) scale(1.08);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-15%, 390px) rotate(160deg) scale(0.85);
+                opacity: 0;
+            }
+        }
+
+        .seal-falling {
+            animation: sealDrop 0.9s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards !important;
+            pointer-events: none !important;
+        }
+
+        /* Solapa superior del sobre con rotación 3D */
+        .envelope-wrapper {
+            perspective: 1200px;
+        }
+
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .envelope-flap.open {
+            transform: rotateX(180deg);
+            z-index: 5 !important;
+        }
+
+        /* Carta asomando desde el interior del sobre */
+        .inner-letter {
+            transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .inner-letter.emerge {
+            transform: translateY(-56px);
+        }
+
+        /* Resplandor de luz dorada que se expande y acerca iluminando toda la pantalla */
+        .golden-glow-burst {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FFFFFF 0%, #FFF7D6 30%, #FFD770 60%, rgba(255, 215, 112, 0) 82%);
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            pointer-events: none !important;
+            z-index: 999;
+            transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+        }
+
+        .golden-glow-burst.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(140);
+        }
+
+        /* Control de vistas */
+        .view-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.7s ease;
+        }
+
+        .view-section.active {
+            display: block;
+            opacity: 1;
+        }
+
+        #view-1.active {
+            display: flex;
+        }
+
+        /* Partículas flotantes de fondo sin bloquear toques */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% { opacity: 0.55; }
+            85% { opacity: 0.45; }
+            100% {
+                transform: translateY(-15vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .floating-particle {
+            position: fixed;
+            pointer-events: none !important;
+            z-index: 1;
+            animation: floatUp linear infinite;
+        }
+
+        /* Marco de fotografía estilo cámara instantánea (Polaroid) con borde blanco inferior limpio */
+        .polaroid-card {
+            background: #FFFFFF;
+            padding: 14px 14px 48px 14px;
+            box-shadow: 0 14px 30px rgba(74, 53, 56, 0.16), 0 4px 10px rgba(0, 0, 0, 0.06);
+            border-radius: 4px;
+            transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease;
+            position: relative;
+        }
+
+        .polaroid-card:hover {
+            transform: rotate(0deg) scale(1.05) translateY(-6px) !important;
+            box-shadow: 0 24px 45px rgba(183, 110, 121, 0.28), 0 8px 16px rgba(0, 0, 0, 0.1);
+            z-index: 30;
+        }
+
+        /* Cinta decorativa superior en Polaroids */
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 82px;
+            height: 22px;
+            background: rgba(250, 218, 221, 0.78);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Textura de papel cálido */
+        .paper-texture {
+            background-color: #FFFDFB;
+            background-image: linear-gradient(to bottom, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+            background-size: 100% 2.15rem;
+        }
+
+        /* Scrollbar estilizada */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FDF8F5; }
+        ::-webkit-scrollbar-thumb { background: #E2B4BD; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B76E79; }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Partículas decorativas en el fondo (pointer-events: none) -->
+    <div id="particles-container" aria-hidden="true" class="pointer-events-none"></div>
+
+    <!-- Capa de luz dorada que se expande al abrir el sobre (pointer-events: none) -->
+    <div id="golden-glow" class="golden-glow-burst"></div>
+
+    <!-- =========================================================
+         VISTA 1: SOBRE CON SELLO ROJO
+    ========================================================== -->
+    <section id="view-1" class="view-section active min-h-screen flex-col items-center justify-center p-6 relative z-30">
+        <div class="text-center mb-8 select-none">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white/85 text-[#B76E79] text-xs sm:text-sm font-semibold tracking-widest uppercase shadow-sm border border-rose-100 mb-3">
+                Para la mujer más especial
+            </span>
+            <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-rose-950 tracking-tight">
+                Tienes una carta especial
+            </h1>
+        </div>
+
+        <!-- Contenedor interactivo del sobre con eventos directos y z-index alto -->
+        <div class="envelope-wrapper my-4 relative z-40">
+            <div id="envelope-box"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Toca el sobre para abrir tu carta"
+                 class="envelope-shaking cursor-pointer relative z-40 w-[310px] h-[210px] sm:w-[440px] sm:h-[290px] rounded-2xl shadow-2xl select-none touch-manipulation">
+
+                <!-- Cuerpo trasero del sobre -->
+                <div class="absolute inset-0 bg-gradient-to-br from-[#F7E7CE] via-[#F3DEC0] to-[#E6C79C] rounded-2xl border-2 border-[#D4AF37]/40 shadow-inner"></div>
+
+                <!-- Hoja de carta interior que asoma al abrir -->
+                <div id="inner-letter" class="inner-letter absolute left-4 right-4 top-4 bottom-4 bg-white rounded-xl shadow-md p-4 flex flex-col items-center justify-start border border-rose-100 z-10">
+                    <div class="w-12 h-1 bg-rose-200 rounded-full mb-2"></div>
+                    <p class="font-editorial italic text-rose-800 text-base sm:text-xl font-bold">Feliz cumpleaños, Mameta ❤️</p>
+                    <div class="w-3/4 h-2 bg-rose-100/70 rounded mt-2"></div>
+                    <div class="w-2/3 h-2 bg-rose-100/70 rounded mt-1.5"></div>
+                </div>
+
+                <!-- Pliegues laterales e inferior del sobre -->
+                <svg class="absolute inset-0 w-full h-full z-20 rounded-2xl overflow-hidden" viewBox="0 0 440 290" preserveAspectRatio="none">
+                    <polygon points="0,0 220,155 0,290" fill="#F9EFE1" stroke="#DFC498" stroke-width="1.5"/>
+                    <polygon points="440,0 220,155 440,290" fill="#F5E6D3" stroke="#DFC498" stroke-width="1.5"/>
+                    <polygon points="0,290 220,138 440,290" fill="#FDF6EC" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.5"/>
+                </svg>
+
+                <!-- Solapa triangular superior con rotación 3D -->
+                <div id="envelope-flap" class="envelope-flap absolute top-0 left-0 w-full h-[58%] z-30">
+                    <svg class="w-full h-full drop-shadow-md" viewBox="0 0 440 170" preserveAspectRatio="none">
+                        <polygon points="0,0 440,0 220,165" fill="#F2DEC4" stroke="#D4AF37" stroke-opacity="0.6" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <!-- Sello de lacre rojo con relieve y corazón dorado -->
+                <div id="wax-seal"
+                     class="cursor-pointer absolute top-[52%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center transition-transform hover:scale-110 active:scale-95">
+                    <div class="w-full h-full rounded-full bg-gradient-to-br from-[#C81D38] via-[#9B1B30] to-[#6B0F1E] shadow-[0_6px_16px_rgba(107,15,30,0.55),inset_0_2px_4px_rgba(255,255,255,0.35)] border-4 border-[#821426] flex items-center justify-center relative">
+                        <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-full border border-[#F5D076]/70 flex items-center justify-center shadow-inner">
+                            <svg class="w-6 h-6 sm:w-8 sm:h-8 text-[#F9DF8B] drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Texto interactivo debajo del sobre -->
+        <p id="envelope-hint"
+           role="button"
+           tabindex="0"
+           class="cursor-pointer relative z-40 mt-8 px-5 py-2.5 rounded-full bg-white/75 hover:bg-white text-rose-900 font-semibold text-base sm:text-lg flex items-center gap-2 shadow-sm border border-rose-200/80 animate-pulse select-none">
+            <span>✨</span>
+            <span>Toca el sobre para abrir tu carta</span>
+            <span>✨</span>
+        </p>
+    </section>
+
+    <!-- =========================================================
+         VISTA 2: CARTA DE FELIZ CUMPLEAÑOS
+    ========================================================== -->
+    <section id="view-2" class="view-section min-h-screen py-10 px-4 sm:px-8 relative z-20">
+        <div class="max-w-5xl mx-auto">
+            <!-- Barra superior -->
+            <div class="flex justify-between items-center mb-6">
+                <button type="button" onclick="resetToEnvelope()" class="cursor-pointer text-xs sm:text-sm text-rose-900 hover:text-rose-950 flex items-center gap-1.5 bg-white/80 hover:bg-white px-4 py-2 rounded-full shadow-sm border border-rose-200 transition font-semibold">
+                    <span>←</span> <span>Volver al sobre</span>
+                </button>
+                <span class="text-xs sm:text-sm font-semibold text-[#B76E79] bg-white/80 px-4 py-1.5 rounded-full border border-rose-100">
+                    Para ti
+                </span>
+            </div>
+
+            <!-- Tarjeta principal editorial -->
+            <div class="paper-texture rounded-3xl shadow-[0_20px_50px_rgba(183,110,121,0.18)] border border-amber-200/80 p-6 sm:p-10 md:p-12 overflow-hidden relative">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-amber-200/30 to-transparent rounded-bl-full pointer-events-none"></div>
+
+                <!-- Diseño de dos columnas en escritorio y apilado en celular -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    
+                    <!-- Costado Izquierdo: Foto de mamá -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="relative group w-full max-w-sm">
+                            <div class="absolute -inset-2 bg-gradient-to-tr from-rose-300 via-amber-200 to-rose-200 rounded-2xl blur-sm opacity-75 group-hover:opacity-100 transition duration-500 pointer-events-none"></div>
+                            
+                            <div class="relative bg-white p-3 sm:p-4 rounded-2xl shadow-xl border border-rose-100">
+                                <div class="overflow-hidden rounded-xl aspect-[3/4] bg-rose-50">
+                                    <img src="foto_carta.jpg"
+                                         alt="Foto de mamá"
+                                         onerror="this.onerror=null; this.src='https://placehold.co/600x800/FADADD/9B1B30?text=Te+Amo+Mameta+%E2%9D%A4%EF%B8%8F';"
+                                         class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Costado Derecho: Título y Texto Exacto -->
+                    <div class="lg:col-span-7 flex flex-col justify-center">
+                        <div class="inline-flex items-center gap-2 text-amber-700 text-xs sm:text-sm font-bold uppercase tracking-widest mb-2">
+                            <span>🎂</span>
+                            <span>Un mensaje desde el corazón</span>
+                        </div>
+                        
+                        <h2 class="font-editorial text-4xl sm:text-5xl font-bold text-rose-950 mb-6 border-b-2 border-rose-200/80 pb-3">
+                            Feliz cumpleaños
+                        </h2>
+
+                        <div class="space-y-4 text-base sm:text-[17px] leading-relaxed text-stone-700 font-medium text-justify sm:text-left">
+                            <p>
+                                no sabes cuánto quisiera poder encontrar las palabras exactas para explicarte lo mucho q te amo y lo importante q eres para mí a veces siento q no te digo lo suficiente cuánto te agradezco x todo lo q haces x cada esfuerzo cada sacrificio y cada cosa q has hecho para verme bien y darme lo mejor quiero q sepas q estoy muy orgulloso de ti de la mujer q eres de tu fortaleza y de todas las veces q has seguido adelante incluso cuando las cosas no han sido fáciles quizás no siempre me doy cuenta de todo lo q haces x mí pero créeme q valoro muchísimo cada detalle perdóname si alguna vez no he sabido demostrarte lo mucho q te quiero si he tenido actitudes q te han hecho sentir mal o si no he sabido agradecerte como mereces nunca quisiera q pensaras q no valoro todo lo q haces xq eres una de las personas más importantes de mi vida mamá quiero q cumplas todos tus sueños q seas muy feliz y q la vida te devuelva multiplicado todo lo bonito q has dado quiero verte sonreír cumplir tus metas y disfrutar de cada momento también quiero q algún día puedas sentirte completamente orgullosa de mí xq tengo muchísimas ganas de salir adelante y darte muchas alegrías no importa dónde estemos ni cuántos kilómetros puedan separarnos siempre vas a ser mi mamá y siempre vas a tener un lugar enorme en mi corazón nada va a cambiar eso gracias x darme la vida x cuidarme x enseñarme y x ser mi mamá si pudiera volver a elegir te elegiría a ti una y mil veces más
+                            </p>
+                            <p class="font-editorial italic text-2xl sm:text-3xl text-rose-900 font-bold pt-1">
+                                te amo muchísimo mameta feliz cumpleaños
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón inferior -->
+                <div class="mt-10 pt-8 border-t border-rose-200/60 flex flex-col items-center">
+                    <button type="button" onclick="goToView('view-3')" class="cursor-pointer group relative inline-flex items-center justify-center gap-3 px-8 py-4 text-base sm:text-lg font-bold text-white bg-gradient-to-r from-rose-700 via-[#B76E79] to-amber-600 rounded-full shadow-lg shadow-rose-300/60 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300">
+                        <span>Pasar a las 100 razones</span>
+                        <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 3: LAS 100 RAZONES
+    ========================================================== -->
+    <section id="view-3" class="view-section min-h-screen py-10 px-4 sm:px-8 relative z-20">
+        <div class="max-w-6xl mx-auto">
+            <!-- Barra superior -->
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-8">
+                <button type="button" onclick="goToView('view-2')" class="cursor-pointer text-xs sm:text-sm text-rose-900 bg-white/85 hover:bg-white px-4 py-2 rounded-full shadow-sm border border-rose-200 transition flex items-center gap-1.5 font-semibold">
+                    <span>←</span> <span>Volver a la carta</span>
+                </button>
+
+                <!-- Buscador rápido -->
+                <div class="relative w-full sm:w-72">
+                    <input type="text" id="reason-search" oninput="filterReasons(this.value)" placeholder="Buscar una razón o número..."
+                           class="w-full pl-9 pr-4 py-2 text-sm bg-white/90 border border-rose-200 rounded-full focus:outline-none focus:ring-2 focus:ring-rose-400 text-stone-700 placeholder-stone-400 shadow-sm">
+                    <span class="absolute left-3 top-2.5 text-rose-400 text-xs pointer-events-none">🔍</span>
+                </div>
+            </div>
+
+            <!-- Título de la Vista 3 -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1 rounded-full bg-rose-100/90 text-rose-900 text-xs font-bold uppercase tracking-widest mb-3">
+                    De la 1 a la 100 con todo mi amor
+                </span>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-rose-950 leading-tight">
+                    100 razones por la cual eres la mejor mameta del mundo
+                </h2>
+            </div>
+
+            <!-- Cuadrícula con las 100 razones exactas -->
+            <div id="reasons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+            <div id="no-reasons-msg" class="hidden text-center py-12 text-rose-900 font-medium">
+                No encontré ninguna razón con esa palabra, intenta con otra o borra el buscador ❤️
+            </div>
+
+            <!-- Botón final hacia la Vista 4 -->
+            <div class="mt-14 mb-8 flex flex-col items-center text-center">
+                <button type="button" onclick="goToView('view-4', true)" class="cursor-pointer group inline-flex items-center justify-center gap-3 px-8 py-4 text-base sm:text-lg font-bold text-white bg-gradient-to-r from-rose-700 via-[#B76E79] to-amber-600 rounded-full shadow-lg shadow-rose-300/60 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300">
+                    <span>Pasar a la siguiente página</span>
+                    <span class="group-hover:translate-x-1.5 transition-transform">✨</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 4: GALERÍA DE FOTOS ESTILO CÁMARA INSTANTÁNEA (POLAROID)
+    ========================================================== -->
+    <section id="view-4" class="view-section min-h-screen py-10 px-4 sm:px-8 relative z-20 overflow-hidden">
+        <!-- Canvas de confeti festivo (pointer-events: none) -->
+        <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+        <div class="max-w-6xl mx-auto relative z-20">
+            <!-- Barra superior -->
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-8">
+                <button type="button" onclick="goToView('view-3')" class="cursor-pointer text-xs sm:text-sm text-rose-900 bg-white/85 hover:bg-white px-4 py-2 rounded-full shadow-sm border border-rose-200 transition flex items-center gap-1.5 font-semibold">
+                    <span>←</span> <span>Volver a las 100 razones</span>
+                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="launchConfettiBurst()" class="cursor-pointer text-xs sm:text-sm text-amber-900 bg-amber-100/90 hover:bg-amber-200/80 px-4 py-2 rounded-full shadow-sm border border-amber-300 transition font-semibold">
+                        🎉 Celebrar otra vez
+                    </button>
+                    <button type="button" onclick="goToView('view-2')" class="cursor-pointer text-xs sm:text-sm text-rose-900 bg-white/85 hover:bg-white px-4 py-2 rounded-full shadow-sm border border-rose-200 transition font-semibold">
+                        Releer carta
+                    </button>
+                </div>
+            </div>
+
+            <!-- Título Principal de Cierre -->
+            <div class="text-center max-w-4xl mx-auto mb-12">
+                <h2 class="font-editorial text-4xl sm:text-6xl font-bold text-rose-950 leading-tight drop-shadow-sm">
+                    Gracias por todo mameta feliz cumpleaños
+                </h2>
+            </div>
+
+            <!-- Mural de Fotos Estilo Polaroid (sin texto debajo) -->
+            <div id="polaroid-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-center justify-items-center py-4 px-2 pb-16"></div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         MODAL LIGHTBOX LIMPIO PARA VER FOTOS EN GRANDE (SIN TEXTO)
+    ========================================================== -->
+    <div id="photo-modal" onclick="closePhotoModal()" class="fixed inset-0 bg-stone-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4 transition-opacity">
+        <div onclick="event.stopPropagation()" class="bg-white p-4 pb-12 sm:p-5 sm:pb-14 rounded-md max-w-lg w-full shadow-2xl transform transition-all relative">
+            <button type="button" onclick="closePhotoModal()" aria-label="Cerrar vista previa" class="cursor-pointer absolute -top-4 -right-4 w-10 h-10 bg-rose-700 text-white rounded-full font-bold shadow-lg hover:bg-rose-800 flex items-center justify-center text-lg">
+                ✕
+            </button>
+            <div class="overflow-hidden rounded-xs bg-stone-100 max-h-[75vh] flex items-center justify-center">
+                <img id="modal-img" src="" alt="Recuerdo ampliado" class="w-full h-auto max-h-[73vh] object-contain">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. DATOS EXACTOS DE LAS 100 RAZONES Y FOTOS POLAROID
+        ========================================================== */
+        const reasonsList = [
+            "Porque me diste la vida",
+            "Porque siempre quieres lo mejor para mí",
+            "Porque me amas incluso en mis peores días",
+            "Porque eres mi ejemplo a seguir",
+            "Porque nunca dejas de preocuparte por mí",
+            "Porque siempre buscas verme feliz",
+            "Porque tus abrazos hacen que todo esté bien",
+            "Porque tienes un corazón enorme",
+            "Porque me enseñaste a nunca rendirme",
+            "Porque eres una mujer increíble",
+            "Porque siempre encuentras la manera de ayudarme",
+            "Porque crees en mí",
+            "Porque me conoces incluso cuando no digo nada",
+            "Porque tus consejos me ayudan a crecer",
+            "Porque siempre tienes un lugar para mí en tu corazón",
+            "Porque haces sacrificios por nuestra familia",
+            "Porque me enseñaste el significado del amor",
+            "Porque eres fuerte incluso en los momentos difíciles",
+            "Porque siempre intentas darme lo mejor",
+            "Porque eres única",
+            "Porque tu felicidad también es la mía",
+            "Porque me has acompañado mientras crecía",
+            "Porque nunca dejas de enseñarme cosas",
+            "Porque puedo aprender mucho de ti",
+            "Porque eres mi mayor ejemplo de fortaleza",
+            "Porque siempre te esfuerzas por nosotros",
+            "Porque tus palabras tienen un valor enorme para mí",
+            "Porque haces que una casa se sienta como un hogar",
+            "Porque siempre voy a estar orgulloso de ti",
+            "Porque eres una de las personas más importantes de mi vida",
+            "Porque me enseñaste a ser una buena persona",
+            "Porque nunca dejas de luchar",
+            "Porque tienes una paciencia enorme conmigo",
+            "Porque siempre deseas que cumpla mis sueños",
+            "Porque me has dado recuerdos que guardaré para siempre",
+            "Porque tu amor no tiene condiciones",
+            "Porque eres capaz de hacer mucho por verme bien",
+            "Porque me has enseñado a valorar las pequeñas cosas",
+            "Porque eres mi lugar seguro",
+            "Porque no existe otra mamá como tú",
+            "Porque siempre voy a admirarte",
+            "Porque me has enseñado a ser fuerte",
+            "Porque tus esfuerzos nunca pasan desapercibidos",
+            "Porque haces muchísimo aunque a veces no te lo diga",
+            "Porque mereces todo lo bonito de este mundo",
+            "Porque siempre quieres verme avanzar",
+            "Porque me has dado oportunidades",
+            "Porque me enseñas con tu ejemplo",
+            "Porque eres una bendición en mi vida",
+            "Porque simplemente eres tú",
+            "Porque siempre voy a necesitar tus consejos",
+            "Porque me has demostrado lo que significa amar de verdad",
+            "Porque nunca te rindes con nosotros",
+            "Porque eres más fuerte de lo que imaginas",
+            "Porque me has enseñado a tener esperanza",
+            "Porque tu sonrisa puede alegrarme el día",
+            "Porque siempre voy a valorar todo lo que haces",
+            "Porque eres una mujer admirable",
+            "Porque me has dado motivos para seguir adelante",
+            "Porque quiero verte cumplir todos tus sueños",
+            "Porque siempre serás mi mamá",
+            "Porque me has cuidado desde pequeño",
+            "Porque has estado presente en tantos momentos importantes",
+            "Porque me has enseñado a levantarme después de equivocarme",
+            "Porque tu amor es uno de mis mayores tesoros",
+            "Porque eres capaz de darlo todo por las personas que amas",
+            "Porque siempre buscas salir adelante",
+            "Porque me haces sentir afortunado",
+            "Porque quiero hacerte sentir orgullosa",
+            "Porque mereces que te consientan muchísimo",
+            "Porque eres mi inspiración",
+            "Porque me has enseñado que la familia es importante",
+            "Porque siempre voy a agradecer tus esfuerzos",
+            "Porque eres una persona maravillosa",
+            "Porque me has dado una infancia llena de recuerdos",
+            "Porque incluso cuando discutimos, sigues siendo mi mamá",
+            "Porque siempre tendrás un lugar especial en mi corazón",
+            "Porque me enseñaste a valorar la vida",
+            "Porque nunca voy a olvidar todo lo que has hecho por mí",
+            "Porque eres una de mis mayores razones para salir adelante",
+            "Porque quiero verte feliz",
+            "Porque me has enseñado a amar sin esperar nada a cambio",
+            "Porque eres capaz de convertir momentos sencillos en recuerdos especiales",
+            "Porque siempre voy a admirar tu esfuerzo",
+            "Porque eres mucho más importante de lo que puedo explicar",
+            "Porque me has dado fuerzas sin darte cuenta",
+            "Porque quiero devolverte algún día todo el amor que me has dado",
+            "Porque eres una persona irremplazable",
+            "Porque tus enseñanzas siempre estarán conmigo",
+            "Porque me siento orgulloso de ser tu hijo",
+            "Porque mereces que la vida te regale cosas hermosas",
+            "Porque siempre voy a desear lo mejor para ti",
+            "Porque eres una parte fundamental de mi historia",
+            "Porque has hecho muchísimo por verme crecer",
+            "Porque quiero compartir muchísimos momentos más contigo",
+            "Porque no hay palabras suficientes para agradecerte",
+            "Porque eres mi mamá y eso siempre será especial",
+            "Porque te amo más de lo que muchas veces consigo demostrar",
+            "Porque nunca dejaré de agradecer que seas mi mamá",
+            "Porque si pudiera elegir nuevamente volvería a elegirte como mi mamá"
+        ];
+
+        const polaroidPhotos = [
+            { src: "14155.jpg", rotation: "-3deg" },
+            { src: "14227.jpg", rotation: "2.5deg" },
+            { src: "21346.jpg", rotation: "-2deg" },
+            { src: "21345.jpg", rotation: "3.2deg" },
+            { src: "14146.jpg", rotation: "-2.5deg" }
+        ];
+
+        /* =========================================================
+           2. APERTURA INTERACTIVA DEL SOBRE (CLIC, TOQUE Y TECLADO)
+        ========================================================== */
+        let isEnvelopeOpening = false;
+
+        function openEnvelopeSequence(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            if (isEnvelopeOpening) return;
+            isEnvelopeOpening = true;
+
+            const envelopeBox = document.getElementById("envelope-box");
+            const waxSeal = document.getElementById("wax-seal");
+            const flap = document.getElementById("envelope-flap");
+            const innerLetter = document.getElementById("inner-letter");
+            const goldenGlow = document.getElementById("golden-glow");
+            const hint = document.getElementById("envelope-hint");
+
+            // 1. Detener la agitación del sobre
+            if (envelopeBox) envelopeBox.classList.remove("envelope-shaking");
+            if (hint) {
+                hint.style.opacity = "0";
+                hint.style.transition = "opacity 0.3s ease";
+            }
+
+            // 2. Desprender y hacer caer el sello de lacre rojo girando
+            if (waxSeal) waxSeal.classList.add("seal-falling");
+
+            // 3. Abrir la solapa triangular superior en 3D
+            setTimeout(() => {
+                if (flap) flap.classList.add("open");
+            }, 350);
+
+            // 4. Asomar la carta interior y expandir la luz dorada hacia toda la pantalla
+            setTimeout(() => {
+                if (innerLetter) innerLetter.classList.add("emerge");
+                if (goldenGlow) goldenGlow.classList.add("active");
+            }, 780);
+
+            // 5. Cambiar automáticamente a la Vista 2 y desvanecer el destello
+            setTimeout(() => {
+                goToView("view-2");
+                setTimeout(() => {
+                    if (goldenGlow) goldenGlow.classList.remove("active");
+                }, 260);
+            }, 1550);
+        }
+
+        function resetToEnvelope() {
+            isEnvelopeOpening = false;
+            const envelopeBox = document.getElementById("envelope-box");
+            const waxSeal = document.getElementById("wax-seal");
+            const flap = document.getElementById("envelope-flap");
+            const innerLetter = document.getElementById("inner-letter");
+            const goldenGlow = document.getElementById("golden-glow");
+            const hint = document.getElementById("envelope-hint");
+
+            if (waxSeal) waxSeal.classList.remove("seal-falling");
+            if (flap) flap.classList.remove("open");
+            if (innerLetter) innerLetter.classList.remove("emerge");
+            if (goldenGlow) goldenGlow.classList.remove("active");
+            if (envelopeBox) envelopeBox.classList.add("envelope-shaking");
+            if (hint) hint.style.opacity = "1";
+
+            goToView("view-1");
+        }
+
+        /* =========================================================
+           3. NAVEGACIÓN ENTRE LAS 4 VISTAS
+        ========================================================== */
+        function goToView(viewId, triggerConfetti = false) {
+            const sections = document.querySelectorAll(".view-section");
+            sections.forEach(sec => sec.classList.remove("active"));
+
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.add("active");
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            if (triggerConfetti) {
+                setTimeout(launchConfettiBurst, 250);
+            }
+        }
+
+        /* =========================================================
+           4. RENDERIZADO Y FILTRADO DE LAS 100 RAZONES
+        ========================================================== */
+        function renderReasons(filterText = "") {
+            const grid = document.getElementById("reasons-grid");
+            const noMsg = document.getElementById("no-reasons-msg");
+            if (!grid) return;
+
+            grid.innerHTML = "";
+            const query = filterText.trim().toLowerCase();
+            let visibleCount = 0;
+
+            reasonsList.forEach((reason, index) => {
+                const number = index + 1;
+                const fullText = `${number} ${reason}`.toLowerCase();
+
+                if (query && !fullText.includes(query)) return;
+                visibleCount++;
+
+                const card = document.createElement("div");
+                card.className = "bg-white/90 hover:bg-white rounded-2xl p-5 shadow-sm hover:shadow-md border border-rose-100/90 transition-all duration-300 flex items-start gap-3.5 group";
+
+                card.innerHTML = `
+                    <div class="flex-shrink-0 w-9 h-9 rounded-full bg-gradient-to-br from-rose-100 to-amber-100 border border-rose-200 text-rose-900 font-bold text-sm flex items-center justify-center group-hover:scale-110 transition-transform">
+                        ${number}
+                    </div>
+                    <p class="text-stone-700 font-medium text-sm sm:text-base leading-snug pt-1.5">
+                        ${reason}
+                    </p>
+                `;
+                grid.appendChild(card);
+            });
+
+            if (noMsg) {
+                if (visibleCount === 0) {
+                    noMsg.classList.remove("hidden");
+                } else {
+                    noMsg.classList.add("hidden");
+                }
+            }
+        }
+
+        function filterReasons(value) {
+            renderReasons(value);
+        }
+
+        /* =========================================================
+           5. RENDERIZADO DE GALERÍA POLAROID Y LIGHTBOX LIMPIO
+        ========================================================== */
+        function renderPolaroids() {
+            const gallery = document.getElementById("polaroid-gallery");
+            if (!gallery) return;
+            gallery.innerHTML = "";
+
+            polaroidPhotos.forEach((photo, idx) => {
+                const wrapper = document.createElement("div");
+                const extraGridClass = (polaroidPhotos.length === 5 && idx === 3) ? "lg:col-start-1 lg:translate-x-1/2" :
+                                       (polaroidPhotos.length === 5 && idx === 4) ? "lg:col-start-2 lg:translate-x-1/2" : "";
+
+                wrapper.className = `w-full max-w-[300px] cursor-pointer ${extraGridClass}`;
+                wrapper.onclick = () => openPhotoModal(photo.src);
+
+                wrapper.innerHTML = `
+                    <div class="polaroid-card" style="transform: rotate(${photo.rotation});">
+                        <div class="washi-tape"></div>
+                        <div class="aspect-[4/5] w-full overflow-hidden bg-rose-50 rounded-xs border border-stone-100">
+                            <img src="${photo.src}"
+                                 alt="Recuerdo con mamá"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x750/FADADD/9B1B30?text=Recuerdo+con+Mam%C3%A1+%E2%9D%A4%EF%B8%8F';"
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                `;
+                gallery.appendChild(wrapper);
+            });
+        }
+
+        function openPhotoModal(src) {
+            const modal = document.getElementById("photo-modal");
+            const img = document.getElementById("modal-img");
+            if (!modal || !img) return;
+
+            img.src = src;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closePhotoModal() {
+            const modal = document.getElementById("photo-modal");
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        /* =========================================================
+           6. PARTÍCULAS SUAVES Y CONFETI FESTIVO
+        ========================================================== */
+        function initFloatingParticles() {
+            const container = document.getElementById("particles-container");
+            if (!container) return;
+
+            const symbols = ["❤️", "✨", "🌸", "💕", "💛"];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement("span");
+                el.className = "floating-particle text-sm sm:text-lg opacity-40";
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.animationDuration = `${12 + Math.random() * 14}s`;
+                el.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(el);
+            }
+        }
+
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function launchConfettiBurst() {
+            const canvas = document.getElementById("confetti-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ["#D4AF37", "#B76E79", "#FADADD", "#E11D48", "#FBBF24", "#FFF1F2"];
+            confettiParticles = [];
+
+            for (let i = 0; i < 120; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: 6 + Math.random() * 7,
+                    h: 8 + Math.random() * 8,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: 2.2 + Math.random() * 3.5,
+                    speedX: -1.5 + Math.random() * 3,
+                    angle: Math.random() * 360,
+                    spin: -4 + Math.random() * 8
+                });
+            }
+
+            if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let activeCount = 0;
+
+                confettiParticles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.angle += p.spin;
+
+                    if (p.y < canvas.height + 20) {
+                        activeCount++;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.angle * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        ctx.restore();
+                    }
+                });
+
+                if (activeCount > 0) {
+                    confettiAnimId = requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            animateConfetti();
+        }
+
+        /* =========================================================
+           7. INICIALIZACIÓN ROBUSTA DE EVENTOS
+        ========================================================== */
+        document.addEventListener("DOMContentLoaded", () => {
+            renderReasons();
+            renderPolaroids();
+            initFloatingParticles();
+
+            // Vincular eventos directos de clic, toque y teclado al sobre, al sello y al texto guía
+            const interactiveTriggers = [
+                document.getElementById("envelope-box"),
+                document.getElementById("wax-seal"),
+                document.getElementById("envelope-hint")
+            ];
+
+            interactiveTriggers.forEach(el => {
+                if (!el) return;
+                el.addEventListener("click", openEnvelopeSequence);
+                el.addEventListener("pointerdown", openEnvelopeSequence);
+                el.addEventListener("touchstart", openEnvelopeSequence, { passive: false });
+                el.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        openEnvelopeSequence(e);
+                    }
+                });
+            });
+
+            window.addEventListener("resize", () => {
+                const canvas = document.getElementById("confetti-canvas");
+                if (canvas) {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") closePhotoModal();
+            });
+        });
+    </script>
+</body>
+</html>
+```
